@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiny M. Bungcasan | Portfolio</title>
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', sans-serif;
+            background-color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        /* --- STICKY NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #000;
+            background: #fff;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 900;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            transition: 0.1s;
+        }
+
+        .nav-link:hover {
+            background: #6fd66f;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #000;
+        }
+
+        /* --- SECTION STYLING --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 8px solid #000; /* Thick separator */
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #000;
+            overflow: hidden;
+            box-shadow: 8px 8px 0px 0px #000;
+            flex-shrink: 0;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card {
+            background-color: white;
+            padding: 50px;
+            border: 5px solid #000;
+            box-shadow: 15px 15px 0px 0px #000;
+            max-width: 950px; /* Widened to fit images comfortably */
+            width: 100%;
+        }
+
+        h1 { font-size: 3.5rem; text-transform: uppercase; margin-bottom: 10px; }
+        h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 20px; }
+        p { font-size: 1.2rem; margin-bottom: 20px; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .content-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .side-images {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* --- IMAGE STYLES --- */
+        .round-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid #000;
+            box-shadow: 5px 5px 0px 0px #000;
+            overflow: hidden;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+
+        .hobby-round-img {
+            width: 75px; 
+            height: 75px;
+            border-radius: 50%;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            overflow: hidden;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+
+        .round-img img, .hobby-round-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .text-center-box {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        /* --- INDIVIDUAL SECTION COLORS --- */
+        #home    { background-color: #f0f0f0; }
+        #about   { background-color: #dfa7a7; }
+        #goals   { background-color: #ffec00; }
+        #hobbies { background-color: #a7c7df; }
+        #movies  { background-color: #6fd66f; }
+
+
+        .neo-button {
+            display: inline-block;
+            text-decoration: none;
+            color: black;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: 900;
+            background-color: #00ff00;
+            border: 4px solid #000;
+            box-shadow: 7px 7px 0px 0px #000;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .neo-button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 9px 9px 0px 0px #000;
+        }
+
+        .neo-button:active {
+            transform: translate(7px, 7px);
+            box-shadow: 0px 0px 0px 0px #000;
+        }
+
+        .hobby-grid {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hobby-box {
+            background: #fff;
+            border: 3px solid #000;
+            padding: 10px 15px;
+            font-weight: bold;
+            box-shadow: 4px 4px 0px 0px #000;
+        }
+        /* Justifies the text only in the About section paragraphs */
+        #about .text-center-box p {
+            text-align: justify;
+        }
+                /* --- MOVIES SECTION STYLES --- */
+        .movies-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .movie-item {
+            background: #fff;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px 0px #000;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .movie-item:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px 0px #000;
+        }
+
+        .movie-poster {
+            width: 100%;
+            aspect-ratio: 2/3; /* Standard movie poster ratio */
+            border: 3px solid #000;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-color: #f0f0f0;
+            position: relative;
+        }
+
+        .movie-poster img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .movie-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .movie-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #000;
+            background: #ffec00;
+            padding: 8px 16px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            transition: all 0.1s;
+        }
+
+        .movie-link:hover {
+            background: #6fd66f;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #000;
+        }
+
+        .movie-link:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #000;
+        }
+
+        /* --- FOOTER STYLES (NOW WITH CONTACT) --- */
+        footer {
+            background-color: #59ccec; /* Matches old contact section color */
+            border-top: 8px solid #000;
+            padding: 60px 20px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: #000;
+            text-shadow: 3px 3px 0px #fff;
+            -webkit-text-stroke: 2px #000;
+            letter-spacing: 2px;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #000;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+            transform: translateX(8px);
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .contact-info-box {
+            background: #fff;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0px 0px #000;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-box p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            border: 4px solid #000;
+            box-shadow: 5px 5px 0px 0px #000;
+            transition: all 0.1s;
+            text-transform: uppercase;
+        }
+
+        .social-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px 0px #000;
+        }
+
+        .social-btn:active {
+            transform: translate(5px, 5px);
+            box-shadow: 0px 0px 0px 0px #000;
+        }
+
+        .btn-tiktok { background-color: #47638d; }
+        .btn-insta { background-color: #e00f71; }
+        .btn-fb { background-color: #1877f2; }
+
+        .back-to-top-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer-quote {
+            background: #ffec00;
+            color: #000;
+            padding: 25px;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px 0px #000;
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            transform: rotate(-1deg);
+            margin-top: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 4px dashed #000;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        .footer-emoji {
+            font-size: 2rem;
+            margin: 0 10px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive - stack on mobile */
+        @media (max-width: 768px) {
+            .movies-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .movie-item {
+                width: 280px;
+            }
+            .movie-poster {
+                height: 350px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-buttons {
+                align-items: center;
+            }
+            .social-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        /* Legal links hover effect */
+.legal-links a:hover {
+    color: #fff;
+    background: #d28585;
+    padding: 2px 8px;
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0px #ffec00;
+}
+
+/* Responsive for legal links */
+@media (max-width: 600px) {
+    .legal-links a {
+        display: block;
+        margin: 8px 0 !important;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#goals" class="nav-link">GOALS</a>
+        <a href="#hobbies" class="nav-link">HOBBIES</a>
+        <a href="#movies" class="nav-link">MOVIES</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+
+    <section id="home">
+        <div class="card" style="background-color: #dfa7a7; display: flex; align-items: center; gap: 30px;">
+            <div class="profile-pic">
+                <img src="chiny11.jpg" alt="Chiny">
+            </div>
+            <div>
+                <h1>CHINY M. BUNGCASAN</h1>
+                <p>Welcome to my Personal Website.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="https://www.facebook.com/chinybungcasan123 " target="_blank" class="neo-button" style="background-color: #1877f2; color: white;">FACEBOOK</a>
+                    <a href="#about" class="neo-button">SCROLL TO START</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="card">
+            <h2>ABOUT ME</h2>
+            <div class="content-container">
+                <div class="side-images">
+                    <div class="round-img"><img src="balantianj.jpg" alt="Left Top"></div>
+                    <div class="round-img"><img src="nature trip.jpg" alt="Left Bottom"></div>
+                </div>
+
+                <div class="text-center-box">
+                    <p>My name is Chiny M. Bungcasan, a 24-year-old first-year student at Negros Oriental State University (NORSU). I am currently pursuing a Bachelor of Science in Industrial Technology (BSIT), where I'm developing my technical skills and passion for the industry.</p>
+                    <p>I am a proud resident of Bagacay, Dumaguete City. Growing up as the only girl among three siblings (I have two brothers). I learned early on how to be resilient and hardworking.</p>
+                    <p>A little quirk about me: While I'm ready to take on the challenges of Industrial Technology, you won't find me in a hospital! I have a strong fear of blood—just one look and I instantly get dizzy. I prefer machines over medicine any day!</p>
+                </div>
+
+                <div class="side-images">
+                    <div class="round-img"><img src="going to beaches.jpg" alt="Right Top"></div>
+                    <div class="round-img"><img src="bitchhhh.jpg" alt="Right Bottom"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="goals">
+        <div class="card">
+            <h2>MY GOALS</h2>
+            <p>My Goal is to become a Successful Business Owner of an Apartment and Commercial Complex that provides affordable spaces for aspiring entrepreneurs to showcase their skills and uplift those in need.</p>
+        </div>
+    </section>
+
+    <section id="hobbies">
+        <div class="card">
+            <h2>HOBBIES</h2>
+            <div class="content-container">
+                <div class="side-images">
+                    <div class="hobby-round-img"><img src="playing volleyball.JPG" alt="Hobby 1"></div>
+                    <div class="hobby-round-img"><img src="jog-run.jpg" alt="Hobby 2"></div>
+                </div>
+
+                <div class="text-center-box">
+                    <ul class="hobby-grid">
+                        <li class="hobby-box">Jogging</li>
+                        <li class="hobby-box">Volleyball</li>
+                        <li class="hobby-box">Movies</li>
+                        <li class="hobby-box">Sleeping</li>
+                        <li class="hobby-box">Nature Trips</li>
+                    </ul>
+                </div>
+
+                <div class="side-images">
+                    <div class="hobby-round-img"><img src="apolong.jpg" alt="Hobby 3"></div>
+                    <div class="hobby-round-img"><img src="sleeping.jpg" alt="Hobby 4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="movies">
+        <div class="card">
+            <h2>MOVIES</h2>
+            <p>Here are some of my favorite films that inspire me.</p>
+            
+            <div class="movies-grid">
+                <!-- Movie 1 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="shrek.jpg" alt="SHREK">
+                    </div>
+                    <h3 class="movie-title">SHREK</h3>
+                    <a href="https://app.blasttv.ph/video/520677?t=0  " target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 2 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="pitch-perfect.jpg" alt="PITCH PERFECT">
+                    </div>
+                    <h3 class="movie-title">PITCH PERFECT</h3>
+                    <a href="https://app.blasttv.ph/video/523784?t=0  " target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 3 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="lovely runner.jpg" alt="Lovely-Runner">
+                    </div>
+                    <h3 class="movie-title">Lovely-Runner</h3>
+                    <a href="https://www.viu.com/ott/ph/en/vod/2339488/Lovely-Runner " target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 4 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="THE PURGE.jpg" alt="THE PURGE">
+                    </div>
+                    <h3 class="movie-title">THE PURGE</h3>
+                    <a href="https://app.blasttv.ph/video/738972?t=0 " target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 5 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="GOBLIN.jpg" alt="GOBLIN">
+                    </div>
+                    <h3 class="movie-title">GOBLIN</h3>
+                    <a href="https://www.viu.com/ott/ph/en/vod/34034/Goblin-TL-EN-Sub " target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 6 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="HWARANG.jpg" alt="HWARANG">
+                    </div>
+                    <h3 class="movie-title">HWARANG</h3>
+                    <a href="https://www.viu.com/ott/ph/en/vod/40006/Hwarang-The-Poet-Warrior-Youth " target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 7 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="furios 7.jpg" alt="FURIOUS 7">
+                    </div>
+                    <h3 class="movie-title">FURIOUS 7</h3>
+                    <a href="https://app.blasttv.ph/video/681560?t=0" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 8 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="MAD MAX.jpg" alt="MAD MAX">
+                    </div>
+                    <h3 class="movie-title">MAD MAX</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-mad-max-fury-road-online-hd-19677.1613008" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 9 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="KINGKONG.jpg" alt="KING KONG">
+                    </div>
+                    <h3 class="movie-title">KING KONG</h3>
+                    <a href="https://app.blasttv.ph/video/850032?t=0" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 10 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="THE MEG.jpg" alt="THE MEG">
+                    </div>
+                    <h3 class="movie-title">THE MEG</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-the-meg-online-hd-19787.5297269" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 11 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="THE MEGALODON.jpg" alt="MEGALODON">
+                    </div>
+                    <h3 class="movie-title">MEGALODON</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-megalodon-the-frenzy-online-hd-99676.9883417" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 12 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="PURPLE HEARTS.jpg" alt="PURPLE HEARTS">
+                    </div>
+                    <h3 class="movie-title">PURPLE HEARTS</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-purple-hearts-online-hd-83245.8819400" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 13 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="fast x.jpg" alt="FAST X">
+                    </div>
+                    <h3 class="movie-title">FAST X</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-fast-and-furious-10-online-hd-8846.9651934" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 14 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="jumanji.jpg" alt="JUMANJI">
+                    </div>
+                    <h3 class="movie-title">JUMANJI</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-jumanji-the-next-level-online-hd-1663.5416249" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 15 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="g.i joe.jpg" alt="G.I JOE">
+                    </div>
+                    <h3 class="movie-title">G.I JOE</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-gi-joe-retaliation-online-hd-18774.2508166" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 16 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="fast five.jpg" alt="FASTFIVE">
+                    </div>
+                    <h3 class="movie-title">FAST FIVE</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-fast-five-online-hd-52993.1602710" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 17 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="baywatch.jpg" alt="BAYWATCH">
+                    </div>
+                    <h3 class="movie-title">BAYWATCH</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-baywatch-online-hd-19476.2507884" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 18 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="rampage.jpg" alt="RAMPAGE">
+                    </div>
+                    <h3 class="movie-title">RAMPAGE</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-rampage-online-hd-19698.2518882" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 19 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="john wick.jpg" alt="JOHN WICK">
+                    </div>
+                    <h3 class="movie-title">JOHN WICK</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-john-wick-online-hd-19789.1613501" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 20 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="WICKED.jpg" alt="WICKED">
+                    </div>
+                    <h3 class="movie-title">WICKED</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-wicked-online-hd-117565.10817887" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 21 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="JOKER.jpg" alt="JOKER">
+                    </div>
+                    <h3 class="movie-title">JOKER</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-joker-online-hd-9766.1608895" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 22 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="BARBIE.jpg" alt="BARBIE">
+                    </div>
+                    <h3 class="movie-title">BARBIE</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-barbie-online-hd-693.9764608" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 23 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="VENOM.jpg" alt="VENOM">
+                    </div>
+                    <h3 class="movie-title">VENOM</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-venom-online-hd-19820.2507808" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+
+                <!-- Movie 24 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="SPIDER MAN.jpg" alt="SPIDER-MAN">
+                    </div>
+                    <h3 class="movie-title">SPIDER-MAN</h3>
+                    <a href="https://dopebox.to/watch-movie/watch-spiderman-far-from-home-online-hd-17240.1612750" target="_blank" class="movie-link">Click Here →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+    <div class="footer-content">
+        <!-- Column 1: Contact Info -->
+        <div class="footer-section">
+            <h3>Get In Touch</h3>
+            <div class="contact-info-box">
+                <p>📧chiny.bungcasan@gmail.com</p>
+                <p>📱+63 949 452 6326</p>
+            </div>
+        </div>
+
+        <!-- Column 2: Social Links -->
+        <div class="footer-section">
+            <h3>Connect With Me</h3>
+            <p>Let's be friends! Find me on:</p>
+            <div class="social-buttons">
+                <a href="https://www.tiktok.com/@mschiny?lang=en" target="_blank" class="social-btn btn-tiktok">
+                    <span>🎵</span> TIKTOK
+                </a>
+                <a href="https://www.instagram.com/ms_chinyy/" target="_blank" class="social-btn btn-insta">
+                    <span>📷</span> INSTAGRAM
+                </a>
+            </div>
+            <div class="back-to-top-container" style="margin-top: 20px;">
+                <a href="#home" class="neo-button" style="background-color: #6fd66f; font-size: 0.9rem; padding: 10px 20px;">BACK TO TOP ↑</a>
+            </div>
+        </div>
+
+        <!-- Column 3: Quote -->
+        <div class="footer-section">
+            <h3>Words to Live By</h3>
+            <div class="footer-quote">
+                "Dream big, work hard, stay focused, and surround yourself with good people."
+            </div>
+            <p style="margin-top: 20px; text-align: center; font-size: 0.9rem;">
+                Made with <span class="footer-emoji">❤️</span> and lots of <span class="footer-emoji">☕</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Legal Links & Copyright -->
+    <div class="footer-bottom">
+        <div class="legal-links" style="margin-bottom: 15px;">
+            <a href="#privacy" style="display: inline-block; margin: 0 15px; text-decoration: none; color: #000; font-weight: 900; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; border-bottom: 2px solid #000; transition: all 0.2s;">Privacy Policy</a>
+            <a href="#terms" style="display: inline-block; margin: 0 15px; text-decoration: none; color: #000; font-weight: 900; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; border-bottom: 2px solid #000; transition: all 0.2s;">Terms of Service</a>
+            <a href="#accessibility" style="display: inline-block; margin: 0 15px; text-decoration: none; color: #000; font-weight: 900; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; border-bottom: 2px solid #000; transition: all 0.2s;">Accessibility</a>
+        </div>
+        <p>
+            <span class="footer-emoji">🏐</span> 
+            © 2026 Chiny M. Bungcasan. All Rights Reserved. 
+            <span class="footer-emoji">🎬</span>
+        </p>
+    </div>
+</footer>
